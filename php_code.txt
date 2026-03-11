@@ -1,0 +1,861 @@
+
+----------------------------variable --------------------
+<?php
+
+echo "<br>";
+print "Ali";
+print("Ali");
+echo "<br>";
+
+print_r([10, 20, 30]);
+echo "<br>";
+
+print_r("Welcome to PHP!");
+echo "<br>";
+
+$d = sprintf("Something: %d-%d (%-20.2f) [%20s] {%b}", 
+    10, 20, 30.55555, "Welcome", true);
+
+echo $d;
+echo "<br>";
+
+var_dump(10);
+echo "<br>";
+
+var_dump([10, 20, 30]);
+echo "<br>";
+
+var_dump("Welcome");
+echo "<br>";
+
+?>
+----------------------------Strings------------------
+<?php
+
+// تعريف المتغيرات الأساسية
+$example = "<h2>Welcome to PHP</h2>";
+$example2 = "   <b>Welcome to PHP everyone!</b>   ";
+
+// عمليات معالجة النصوص (String Manipulation)
+$example3 = str_repeat($example2, 5); // تكرار النص 5 مرات
+$example3 = str_replace("W", "M", $example2); // استبدال حرف W بحرف M
+$example3 = lcfirst($example2); // تحويل أول حرف من النص الصغير (lower case)
+$example3 = ucfirst($example2); // تحويل أول حرف من النص لكبير (upper case)
+$example3 = ucwords($example2); // تحويل أول حرف من كل كلمة لكبير
+
+// دوال إزالة المسافات (Trimming)
+$example3 = ltrim($example2); // إزالة المسافات من جهة اليسار
+$example3 = rtrim($example2); // إزالة المسافات من جهة اليمين
+$example3 = trim($example2);  // إزالة المسافات من الطرفين
+
+// دوال الحماية والترميز
+$example3 = htmlspecialchars($example2); // تحويل وسوم HTML لنص عادي (للحماية)
+$example3 = htmlspecialchars_decode($example3); // إعادة النص المشفر إلى وسوم HTML
+
+// دوال إضافية
+$example3 = str_shuffle($example2); // خلط أحرف النص عشوائياً
+$example3 = str_word_count($example2); // عد الكلمات في النص
+
+// دوال التحويل بين المصفوفات والنصوص
+$example3 = explode(" ", $example2); // تحويل النص لمصفوفة بناءً على الفراغ
+// $example3 = implode("-", $example3); // تحويل المصفوفة لنص وربطها بشرطة (اختياري)
+
+// دوال القياس والقص
+$example3 = strlen($example2); // معرفة طول النص (عدد الأحرف)
+$example3 = substr($example2, 0, 10); // قص جزء من النص (من الصفر إلى 10)
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PHP</title>
+</head>
+<body>
+    <h1>Welcome</h1>
+
+    <?php echo $example; ?>
+    <?php echo $example2; ?>
+    <br>
+    <?php echo $example3; ?>
+
+</body>
+</html>
+----------------------Operator(arthmatical)---------------------------------
+<?php
+
+// العمليات الحسابية الأساسية
+echo 10 + 20; echo "<br>"; // الجمع (Addition)
+echo 10 - 20; echo "<br>"; // الطرح (Subtraction)
+echo 10 * 20; echo "<br>"; // الضرب (Multiplication)
+echo 10 / 20; echo "<br>"; // القسمة (Division)
+echo 10 ** 2; echo "<br>"; // الأس (Exponentiation) -> 10 أس 2 = 100
+echo 10 % 3;  echo "<br>"; // باقي القسمة (Modulo) -> 10 تقسيم 3 يساوي 3 والباقي 1
+
+echo "--- <br>";
+
+// ملاحظة: PHP تقوم بتحويل النص إلى رقم تلقائياً إذا كان يحتوي على عدد (Type Juggling)
+echo 10 + "20"; echo "<br>"; // ستعطي 30
+echo 10 - 20;   echo "<br>";
+echo 10 * 20;   echo "<br>";
+echo 10 / 20;   echo "<br>";
+echo 10 ** 2;   echo "<br>";
+echo 10 % 3;    echo "<br>";
+
+
+// معاملات الزيادة والنقصان (Increment/Decrement)
+$x = 10;
+echo $x++; echo " # 10<br>"; // يطبع ثم يزيد (تصبح 11)
+echo ++$x; echo " # 12<br>"; // يزيد ثم يطبع (تصبح 12)
+echo $x--; echo " # 12<br>"; // يطبع ثم ينقص (تصبح 11)
+echo --$x; echo " # 10<br>"; // ينقص ثم يطبع (تصبح 10)
+
+?>
+----------------Operator(Comparision)--------------------------
+<?php
+
+// --- الجزء الأول: مقارنة التساوي والقيمة ---
+
+var_dump($x > $y);        // هل $x أكبر من $y؟ (تعطي true أو false)
+var_dump(10 == 10.0);     // true: مقارنة قيمة فقط (الرقم 10 يساوي 10.0 كقيمة)
+var_dump(10 == 10);       // true: القيمة والنوع متطابقان تماماً
+var_dump(10 == "10");     // true: مقارنة قيمة (PHP تحول النص إلى رقم وتقارنه)
+var_dump(10 === 10.0);    // false: مقارنة "مطابقة" (القيمة متساوية لكن النوع مختلف: integer vs float)
+var_dump(10 === 10);      // true: مطابقة تامة في القيمة والنوع (كلاهما integer)
+var_dump(10 === "10");    // false: مطابقة (القيمة متساوية لكن النوع مختلف: integer vs string)
+
+echo "<br>------------------<br>";
+
+// --- الجزء الثاني: معاملات عدم المساواة (Not Equal) ---
+
+var_dump(11 != 10.0);     // true: هل 11 "لا تساوي" 10.0 كقيمة؟ (نعم لا تساويها)
+var_dump(11 != 10);       // true: هل 11 لا تساوي 10؟ (نعم)
+var_dump(11 != "10");     // true: هل 11 لا تساوي النص "10"؟ (نعم)
+
+// المعامل <> هو شكل آخر لـ != ويؤدي نفس الوظيفة تماماً
+var_dump(11 <> 10.0);     // true: هل 11 تختلف عن 10.0؟
+var_dump(11 <> 10);       // true: هل 11 تختلف عن 10؟
+var_dump(11 <> "10");     // true: هل 11 تختلف عن النص "10"؟
+
+?>
+-------------------------Operator(logical)-------------------------
+<?php
+
+$x = 10;
+$y = 20;
+$z = 30;
+
+// --- المعاملات المنطقية (Logical Operators) ---
+
+// و (AND): يجب أن يكون كلا الشرطين صحيحين لتكون النتيجة true
+var_dump(($y > $x) && ($z > $y));  // true لأن (20 > 10) وَ (30 > 20) كلاهما صحيح
+var_dump(($y > $x) and ($z > $y)); // نفس عمل && ولكن بأولوية تنفيذ أقل
+
+// أو (OR): يكفي أن يكون شرط واحد فقط صحيحاً لتكون النتيجة true
+var_dump(($y > $x) || ($z < $y));  // true لأن الشرط الأول صحيح، رغم أن الثاني (30 < 20) خاطئ
+var_dump(($y > $x) or ($z < $y));  // نفس عمل || ولكن بأولوية تنفيذ أقل
+
+// أو الحصرية (XOR): تكون النتيجة true إذا كان أحد الشرطين صحيحاً والآخر خاطئاً
+// (إذا كان الاثنان صحيحين أو الاثنان خاطئين تعطي false)
+var_dump(($y > $x) xor ($z > $y)); // false لأن كلا الشرطين صحيحين
+
+// النفي (NOT): تعكس النتيجة (تحول الـ true إلى false والعكس)
+var_dump(!($z > $y));              // false لأن الشرط أصلاً صحيح (30 > 20) فقمنا بنفيه
+
+?>
+-----------------------------Conditional Blokes---------------------------
+*********************(1)***************
+<?php
+
+// 1. تعريف متغير وإسناد قيمة له
+$x = -10; 
+
+// 2. جملة الشرط (if statement)
+// تستخدم للتحقق مما إذا كان الرقم أكبر من 5
+if ($x > 5) {
+    // ينفذ هذا السطر فقط إذا كان الشرط (صح)
+    echo "More than 5!"; 
+} 
+// 3. حالة النفي (else)
+// تستخدم لتحديد ماذا يحدث إذا كان الشرط الأول (خطأ)
+else {
+    // ينفذ هذا السطر لأن -10 ليست أكبر من 5
+    echo "Less than or equal 5!"; 
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PHP</title>
+</head>
+*********************(2)*******************
+<?php
+
+// 1. تعريف المتغير (المعدل) وإسناد قيمة له
+$avg = 86; 
+
+// 2. التحقق من حالة الرسوب
+if ($avg < 50) {
+    echo "Failed!"; // يطبع إذا كان المعدل أقل من 50
+} 
+
+// 3. التحقق من حالة المقبول (أكبر من 50 وأقل من 65)
+else if ($avg < 65) {
+    echo "Pass!"; // يطبع إذا فشل الشرط الأول وكان المعدل أقل من 65
+}
+
+// 4. التحقق من حالة الجيد
+else if ($avg < 75) {
+    echo "Good!"; // يطبع إذا كان بين 65 و 74
+}
+
+// 5. التحقق من حالة الجيد جداً (باستخدام المعامل المنطقي &&)
+else if ($avg >= 75 && $avg < 85) {
+    echo "Very Good!"; // يطبع إذا كان المعدل محصوراً بين 75 و 84
+}
+
+// 6. الحالة النهائية (الامتياز)
+else {
+    echo "Excellent!"; // يطبع إذا لم تتحقق أي من الشروط السابقة (أي 85 فأكثر)
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+------------------------------------Switch------------------------------------
+<?php
+
+$x = 14; // القيمة المراد فحصها
+
+switch ($x) {
+    case 1:
+        echo "1"; // إذا كانت $x تساوي 1
+        break; // للخروج من الـ switch بعد التنفيذ
+    case 2:
+        echo "2"; // إذا كانت $x تساوي 2
+        break;
+    case 3:
+        echo "3"; // إذا كانت $x تساوي 3
+        break;
+    case 4:
+        echo "4"; // إذا كانت $x تساوي 4
+        break;
+    default:
+        // تُنفذ إذا لم تطابق القيمة أي من الحالات (Cases) السابقة
+        echo "Non of the above!"; 
+        break;
+}
+
+?>
+------------------------Conditional Operator(?:)-------------------------------------
+**************(ternary and Null Coalescing operator)***********
+$y = 0;
+$x = 10;
+
+// المعامل الشرطي المختصر (Ternary Operator)
+// (شرط) ? "لو صح" : "لو خطأ"
+$y = ($x >= 5) ? "Welcome" : "Hello"; 
+echo $y; // سيطبع Welcome
+
+// معامل الاندماج الفارغ (Null Coalescing Operator) ??
+// يُستخدم لإعطاء قيمة افتراضية في حال كانت المتغير null
+$y = null ?? "Welcome"; 
+echo $y; // سيطبع Welcome لأن القيمة الأولى فارغة (null)
+?>
+---------------------------Loops--------------------------------------------------=
+<?php
+
+// --- الجزء الأول: التعامل مع المصفوفة (Array) ---
+$x = [10, 20, 30];
+
+echo "<h3>محتويات المصفوفة:</h3>";
+foreach($x as $value) {
+    // استخدمنا $value هنا لطباعة القيم الفعلية للمصفوفة
+    echo "Value: $value <br>";
+}
+
+echo "<hr>"; // خط فاصل للتنظيم
+
+// --- الجزء الثاني: البحث عن الأرقام التي تقبل القسمة على 5 و 7 معاً ---
+echo "<h3>الأرقام بين 0 و 1000 التي تقبل القسمة على 5 و 7:</h3>";
+
+for ($i = 0; $i <= 1000; $i++) {
+    // الشرط للتحقق من قبول القسمة على 5 و 7 في آن واحد
+    if ($i % 5 == 0 && $i % 7 == 0) {
+        echo "Number: $i <br>";
+    }
+}
+
+?>
+
+
+// إعادة تعيين قيمة المتغير إلى 0 للبدء من جديد
+$i = 0;
+
+// استمر في الحلقة طالما أن قيمة المتغير أقل من أو تساوي 1000
+while ($i <= 1000) {
+    
+    // نفس الشرط البرمجي: التحقق من القابلية للقسمة على 5 و 7
+    if ($i % 5 == 0 && $i % 7 == 0) {
+        
+        // طباعة الرقم
+        echo "$i<br>";
+    }
+    
+    // زيادة قيمة المتغير بمقدار 1 في كل دورة لتجنب الحلقة اللانهائية
+    $i++;
+}
+?>
+---------------------------Function---------------------------
+
+*************************الجزء الأول: الدوال الأساسية ******************
+<?php
+
+
+
+/**
+ * وظيفة هذه الدالة هي استقبال نص وطباعته بشكل منسق
+ * $message: هو "الباراميتر" أو المتغير الذي يحمل النص المرسل للدالة
+ */
+function sayHello($message) {
+    // تقوم بطباعة جملة ثابتة بجانب القيمة المتغيرة
+    echo "Message is $message<br>";
+}
+
+// استدعاء الدالة وتمرير كلمة "Welcome" لها لطباعتها
+sayHello("Welcome"); 
+
+
+/**
+ * دالة حسابية لاستقبال 3 أرقام وإرجاع مجموعهم
+ */
+function calcSum($a, $b, $c) {
+    // جمع المدخلات وتخزينها في متغير داخلي
+    $sum = $a + $b + $c;
+    // return: تعني إرسال النتيجة خارج الدالة لاستخدامها لاحقاً
+    return $sum;
+}
+
+// استدعاء دالة الجمع وتخزين النتيجة النهائية في متغير $result
+$result = calcSum(10, 20, 30);
+
+  echo $result <br>";
+
+
+?>
+*************************الجزء الثاني: الدوال الحسابية المتقدمة (Type Hinting & Default Values)*******************
+<?php
+
+// تفعيل وضع الأنواع الصارمة
+declare(strict_types=1);
+
+// دالة جمع مع معاملات محددة النوع وقيمة افتراضية
+function calcSum(int $a, int $b, int $c = 0)
+{
+    $sum = $a + $b + $c;
+    return $sum;
+}
+
+// استدعاء الدالة وتخزين النتيجة
+$result = calcSum(10, 20);
+echo $result . "<br>";
+
+// دالة طباعة بسيطة
+function sayHello($message)
+{
+    echo "Message is $message<br>";
+}
+
+// استدعاء دالة الترحيب
+sayHello("Welcome");
+***********************************Void**************************************
+<?php
+
+declare(strict_types=1);
+
+// دالة مع إمكانية استقبال null وتحديد نوع الإرجاع كـ void
+function calcSum(int $a, ?int $b, int $c = 0) : void
+{
+    $sum = $a + $b + $c;
+    // ملاحظة: هناك خطأ منطقي هنا في الصورة سنوضحه في الأسرار
+    // return $sum; 
+}
+
+$result = calcSum(10, null); 
+echo $result . "<br>";
+
+function sayHello($message)
+{
+    echo "Message is $message<br>";
+}
+
+sayHello("Welcome");
+
+
+*************** دالة الجمع اللانهائي ***************************************************
+
+
+function sumNumbers($num1, ...$values)
+{
+    $sum = $num1;
+    // السبريد أوبريتور (...) يجمع باقي الأرقام في مصفوفة اسمها $values
+    foreach ($values as $value) {
+        $sum += $value;
+    }
+    return $sum;
+}
+
+// يمكنك إرسال رقم واحد أو مئة رقم!
+echo sumNumbers(10);           // النتيجة: 10
+echo "<br>";
+echo sumNumbers(10, 20, 30);   // النتيجة: 60
+
+echo sumNumbers(10, 20);                         echo "<br>";
+echo sumNumbers(10, 20, 30, 40, 50);             echo "<br>";
+
+################(2)###############
+<?php
+
+// تعريف دالة اسمها sumNumbers
+// تستقبل رقم أول ($num1) وبعده عدد غير محدود من الأرقام (...$values)
+function sumNumbers($num1, ...$values)
+{
+    // إنشاء متغير اسمه sum وتخزين أول رقم فيه
+    $sum = $num1;
+
+    // حلقة تمر على جميع القيم الموجودة في المصفوفة values
+    foreach ($values as $value) {
+
+        // جمع كل قيمة مع المتغير sum
+        // تعني: sum = sum + value
+        $sum += $value;
+    }
+
+    // إرجاع الناتج النهائي من الدالة
+    return $sum;
+}
+
+// إنشاء مصفوفة تحتوي على عدة أرقام
+$numbers = [10, 20, 30, 40, 50, 50, 60];
+
+// استدعاء الدالة وتمرير الرقم 10 فقط
+// الناتج سيكون 10
+echo sumNumbers(num1:10);
+
+echo "<br>"; // عمل سطر جديد في الصفحة
+
+
+// استدعاء الدالة وتمرير رقمين 10 و 20
+// الناتج: 30
+echo sumNumbers(num1:10, ...values:20);
+
+echo "<br>"; // سطر جديد
+
+
+// استدعاء الدالة وتمرير عدة أرقام
+// 10 + 20 + 30 + 40 + 50 = 150
+echo sumNumbers(num1:10, ...values: 20, 30, 40, 50);
+
+echo "<br>"; // سطر جديد
+
+
+// تمرير عناصر المصفوفة numbers للدالة باستخدام ...
+// يعني سيتم إرسال كل رقم داخل المصفوفة كقيمة منفصلة
+// الناتج: 10 + 10 + 20 + 30 + 40 + 50 + 50 + 60
+echo sumNumbers(num1:10, ...$numbers);
+
+echo "<br>"; // سطر جديد
+
+?>
+##############(3)#############333
+<?php
+
+// إنشاء مصفوفة تحتوي على الأرقام 10 و 20 و 30
+$numbers = [10, 20, 30];
+
+// استخدام الدالة array_map لتطبيق عملية على كل عنصر في المصفوفة
+$newNumbers = array_map(function($element) {
+
+    // إرجاع قيمة العنصر بعد إضافة 2 له
+    return $element + 2;
+
+}, $numbers); // المصفوفة التي سيتم تطبيق العملية عليها
+print_r($newNumbers);
+?>
+---------------------------------Super Globel Variables---------------------
+<?php
+
+
+// يطبع نوع طريقة الإرسال المستخدمة في الطلب (مثل GET أو POST)
+print_r($_SERVER["REQUEST_METHOD"]); 
+echo "<br>"; // سطر جديد لتنسيق المخرجات في المتصفح
+
+// يطبع مصفوفة البيانات المرسلة عبر الرابط (URL parameters)
+print_r($_GET); 
+echo "<br>"; // سطر جديد
+
+// يطبع مصفوفة البيانات المرسلة عبر جسم الطلب (غالباً من نماذج HTML بطريقة POST)
+print_r($_POST); 
+echo "<br>"; // سطر جديد
+
+// يطبع مصفوفة تحتوي على جميع البيانات (تشمل GET و POST و Cookies معاً)
+print_r($_REQUEST); 
+echo "<br>"; // سطر جديد
+
+?>
+?>
+
+***************(Globales)*******************
+<?php
+
+$q = 10; // تعريف متغير رقمي وتخزين القيمة 10 فيه
+$name = "ali"; // تعريف متغير نصي وتخزين الاسم "ali" فيه
+
+// يطبع جميع المتغيرات العامة (Global Variables) المعرفة في السكربت كمنصفوفة
+print_r($GLOBALS); 
+
+echo "<br>"; // سطر جديد لتنسيق المخرجات
+
+// يطبع قيمة متغير محدد (name) من خلال الوصول إليه عبر مصفوفة $GLOBALS
+print_r($GLOBALS["name"]); 
+
+?>
+
+____________________________________بناءً على الصور التعليمية التي أرفقتها، هذا الكود يمثل نظام تسجيل دخول (Login) متكامل يتضمن واجهة HTML وعمليات التحقق (Validation) باستخدام PHP.____________________-
+
+
+<?php
+// 1. معالجة البيانات عند إرسال النموذج (Backend Logic)
+if ($_SERVER["REQUEST_METHOD"] == "POST") { // التأكد أن الصفحة تم طلبها عبر POST
+    $errors = []; // مصفوفة لتخزين رسائل الخطأ إن وجدت
+
+    // التحقق من اسم المستخدم
+    if (!isset($_POST["username"]) || empty($_POST["username"])) { // إذا لم يتم إدخال اسم المستخدم
+        array_push($errors, "Username is required."); 
+    } elseif (strlen($_POST["username"]) < 6) { // التأكد أن الطول لا يقل عن 6 أحرف
+        array_push($errors, "Username should be more than or equal 6 characters.");
+    } elseif (strlen($_POST["username"]) > 100) { // التأكد أن الطول لا يزيد عن 100 حرف
+        array_push($errors, "Username should be less than or equal 100 characters.");
+    }
+
+    // التحقق من كلمة المرور
+    if (!isset($_POST["password"]) || empty($_POST["password"])) { // إذا لم يتم إدخال كلمة المرور
+        array_push($errors, "Password is required.");
+    } elseif (strlen($_POST["password"]) < 6) { // الحد الأدنى لكلمة المرور
+        array_push($errors, "Password should be more than or equal 6 characters.");
+    } elseif (strlen($_POST["password"]) > 100) { // الحد الأقصى لكلمة المرور
+        array_push($errors, "Password should be less than or equal 100 characters.");
+    }
+
+    // إذا لم تكن هناك أخطاء، ابدأ في معالجة البيانات
+    if (count($errors) <= 0) { // التأكد أن مصفوفة الأخطاء فارغة
+        $username = $_POST["username"]; // تخزين الاسم في متغير
+        $password = $_POST["password"]; // تخزين كلمة المرور في متغير
+        
+        // طباعة البيانات (لأغراض التجربة فقط)
+        print_r($username); 
+        echo "<br>";
+        print_r($password);
+        echo "<br>";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/bootstrap.css"> </head>
+<body>
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-12 col-md-6 offset-md-3">
+                <div class="card shadow border shadow-lg">
+                    <div class="card-body">
+                        <h2 class="text-center">Login</h2> <hr>
+
+                        <?php if (isset($errors) && count($errors) > 0) : ?> <div class="alert alert-danger">
+                                <ul class="my-0 list-unstyled">
+                                    <?php foreach ($errors as $error) : ?> <li><?php echo $error; ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        <?php endif; ?>
+
+                        <form action="" method="POST"> <div class="form-group row">
+                                <label for="username" class="col-form-label col-12">Username</label>
+                                <div class="col-12">
+                                    <input type="text" name="username" class="form-control" id="username"> </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="password" class="col-form-label col-12">Password</label>
+                                <div class="col-12">
+                                    <input type="password" name="password" class="form-control" id="password"> </div>
+                            </div>
+                            <div class="text-center">
+                                <button class="btn btn-primary" type="submit">Login</button> </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+_______________________مثال ثاني ع تسجيل الدخول احسن _____________________________
+<?php
+// مصفوفة لتخزين رسائل الأخطاء
+$errors = [];
+
+// --- التحقق من الاسم الأول والأخير ---
+if (strlen($_POST["firstName"]) > 60) {
+    array_push($errors, "First name should be less than or equal 60 characters.");
+}
+if (strlen($_POST["lastName"]) > 60) {
+    array_push($errors, "Last name should be less than or equal 60 characters.");
+}
+
+// --- التحقق من اسم المستخدم ---
+// التحقق من الوجود وعدم الفراغ في سطر واحد
+if (!isset($_POST["username"]) || strlen($_POST["username"]) <= 0) {
+    array_push($errors, "Username is required.");
+} else if (strlen($_POST["username"]) < 6) {
+    array_push($errors, "Username should be more than or equal 6 characters.");
+} else if (strlen($_POST["username"]) > 100) {
+    array_push($errors, "Username should be less than or equal 100 characters.");
+}
+
+// --- التحقق من البريد الإلكتروني ---
+if (!isset($_POST["email"]) || strlen($_POST["email"]) <= 0) {
+    array_push($errors, "Email is required.");
+} else if (strlen($_POST["email"]) > 125) {
+    array_push($errors, "Email should be less than or equal 125 characters.");
+} 
+// التأكد من صحة تنسيق الإيميل باستخدام فلتر خاص
+else if (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
+    // استخدام htmlspecialchars لحماية الصفحة من الأكواد الخبيثة عند طباعة الإيميل الخاطئ
+    $email = htmlspecialchars($_POST["email"]); 
+    array_push($errors, "Email ($email) is not valid.");
+}
+
+// --- التحقق من كلمة المرور ---
+if (!isset($_POST["password"]) || strlen($_POST["password"]) <= 0) {
+    array_push($errors, "Password is required.");
+} else if (strlen($_POST["password"]) < 6) {
+    array_push($errors, "Password should be more than or equal 6 characters.");
+}
+
+// --- التحقق من إعادة كتابة كلمة المرور ---
+if (!isset($_POST["rePassword"]) || strlen($_POST["rePassword"]) <= 0) {
+    array_push($errors, "Retype password is required.");
+}
+
+// --- التحقق من السيرة الذاتية (Bio) ---
+if (strlen($_POST["bio"]) > 1000) {
+    array_push($errors, "Bio. should be less than or equal 1000 characters.");
+}
+
+// --- فحص تطابق كلمتي المرور ---
+// يتم هذا الفحص فقط إذا لم تكن هناك أخطاء سابقة
+if (count($errors) <= 0) {
+    // استخدام strcmp للمقارنة؛ إذا كانت النتيجة لا تساوي 0 فهما غير متطابقتين
+    if (strcmp($_POST["password"], $_POST["rePassword"]) != 0) {
+        array_push($errors, "Password and Retype Password do not match.");
+    }
+}
+
+// إذا كانت المصفوفة لا تزال فارغة، يتم تخزين البيانات النهائية
+if (count($errors) <= 0) {
+    $username = $_POST["username"];
+    $password = $_POST["password"];
+}
+?>
+
+كود ال HTML الخاص بهذه الصفحه +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+<?php if (isset($errors) && count($errors) > 0) : ?>
+    <div class="alert alert-danger alert">
+        <ul class="my-0 list-unstyled">
+            <?php foreach ($errors as $error) : ?>
+                <li><?php echo $error; ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
+
+<form action="" method="POST" novalidate>
+    <div class="form-group row">
+        <label for="firstName" class="col-form-label col-12">First Name</label>
+        <div class="col-12">
+            <input type="text" name="firstName" class="form-control">
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <button class="btn btn-primary" type="submit">Login</button>
+    </div>
+</form>
+-------------------------------------------------------------------------------Cookies-----------------------------------------------------
+<?php
+
+// السطر التالي يقوم بإنشاء تعريف لكوكيز باسم "test" وقيمته "welcome" وينتهي بعد 20 ثانية
+// setcookie("test", "welcome", time() + 20);
+
+// السطر التالي يقوم بإنشاء كوكيز باسم "test2" وقيمته "welcome2" وينتهي بعد فترة طويلة جداً (سنة 2038 تقريباً)
+// setcookie("test2", "welcome2", time() + 2000000000);
+
+// السطر التالي يستخدم لحذف الكوكيز عن طريق تعيين وقت انتهاء في الماضي (ناقص 100 ثانية)
+// setcookie("test2", "welcome2", time() - 100);
+
+// هذا السطر يقوم بطباعة جميع قيم الكوكيز المخزنة حالياً في المتصفح لعرضها
+print_r($_COOKIE);
+// 1. بدء الجلسة - يجب استدعاؤها قبل أي عملية تخزين أو جلب بيانات
+session_start();
+
+// 2. عرض رقم معرف الجلسة الخاص بالمستخدم الحالي
+echo session_id();
+
+// 3. تخزين قيم داخل مصفوفة الجلسة (تُحفظ في السيرفر)
+$_SESSION["test"] = "Welcome";
+$_SESSION["test2"] = "Welcome2";
+$_SESSION["test3"] = "Welcome3";
+
+// 4. عرض قيمة مخزنة محددة (سيطبع Welcome)
+echo $_SESSION["test"];
+
+// 5. حذف متغير واحد فقط من الجلسة (تم تهميشه في الصورة)
+// //unset($_SESSION["test"]);
+
+// 6. محاولة عرض القيمة بعد حذفها (تم تهميشه أيضاً)
+// //echo $_SESSION["test"];
+
+// 7. حذف "جميع" القيم المخزنة في الجلسة الحالية لكن مع إبقاء الجلسة مفتوحة
+session_unset();
+
+// 8. عرض القيم بعد عملية الـ unset (ستعطي خطأ Notice لأن البيانات حُذفت)
+echo $_SESSION["test"];
+echo $_SESSION["test2"];
+
+// 9. تدمير الجلسة بالكامل وحذف ملف الجلسة من السيرفر
+session_destroy();
+
+?>
+-------------------------------------------------Class and Object-----------------------
+<?php
+
+class Person
+{
+    public $username;
+
+    public function printUsername()
+    {
+        echo "<p>Hello!</p>";
+    }
+}
+
+$firstPerson = new Person();
+//$firstPerson = new Person;
+$firstPerson->username = "Ali";
+$firstPerson->sayHello();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+------------------------------------------------Trail------------------------------------------------
+<?php
+
+// 1. تعريف الـ Trait الأول باسم X
+// الـ Trait هو مجموعة من الدوال التي يمكن "نسخها" داخل أي كلاس
+trait X {
+    function sayWelcome() {
+        echo "<p>Welcome!</p>"; // دالة لطباعة ترحيب
+    }
+
+    function sayBye() {
+        echo "<p>Bye!</p>"; // دالة لطباعة وداع
+    }
+}
+
+// 2. تعريف الـ Trait الثاني باسم Y
+trait Y {
+    function sayWelcome2() {
+        echo "<p>Welcome 2!</p>"; // نسخة ثانية من الترحيب
+    }
+
+    function sayBye2() {
+        echo "<p>Bye 2!</p>"; // نسخة ثانية من الوداع
+    }
+}
+
+// 3. تعريف كلاس أساسي (يفترض وجود كلاس A بناءً على كلمة extends)
+class A {
+    // محتوى الكلاس الأب (إذا كان موجوداً)
+}
+
+// 4. تعريف الكلاس B الذي يرث من A ويستخدم الـ Traits
+class B extends A {
+    // استخدام كلمة use تعني جلب كل الدوال الموجودة داخل X و Y ووضعها هنا
+    use X; 
+    use Y; 
+}
+
+// --- مرحلة التنفيذ (Testing) ---
+
+$obj = new B(); // إنشاء كائن (Object) من الكلاس B
+
+// الآن الكائن $obj لديه القدرة على الوصول لكل دوال X و Y
+$obj->sayWelcome();  // ستطبع: Welcome!
+$obj->sayWelcome2(); // ستطبع: Welcome 2!
+$obj->sayBye();      // ستطبع: Bye!
+$obj->sayBye2();     // ستطبع: Bye 2!
+
+?>
+-----------------------------------------------------Static----------------------------------------------
+<?php
+
+class Person {
+    public $firstName; 
+    public $lastName;
+    public static $counter = 0; // متغير ساكن مشترك بين كل النسخ
+
+    public function __construct($fn, $ln) {
+        $this->firstName = $fn;
+        $this->lastName = $ln;
+        // في كل مرة ننشئ "شخص جديد"، يزيد العداد 1
+        Person::$counter++; 
+    }
+}
+
+// --- الجزء الجديد في الصورة ---
+
+// إنشاء 3 كائنات (نسخ) من الكلاس Person
+// عند كل سطر من هؤلاء، يتم استدعاء الـ __construct وتزيد قيمة counter
+$person1 = new Person("", ""); // العداد يصبح 1
+$person2 = new Person("", ""); // العداد يصبح 2
+$person3 = new Person("", ""); // العداد يصبح 3
+
+// طباعة قيمة العداد الساكن
+// سيظهر على الشاشة الرقم 3 لأننا أنشأنا 3 أشخاص
+echo Person::$counter; 
+
+// طباعة أسطر فارغة (تنظيمية فقط)
+echo "<b><br><br>"; 
+
+// تعريف كلاس A (كما في الصورة السابقة)
+class A 
+{
+    function sayHello() 
+    {
+        echo "<p>Hello!</p>";
+    }
+}
+-------------------------------------------------------
